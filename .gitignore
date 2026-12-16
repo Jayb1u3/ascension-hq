@@ -24,5 +24,6 @@
 !/test-development-engine.cjs
 !/test-development-browser.py
 !/limitless-browser-check.py
+!/test-ui-fixture.html
 !/README.md
 !/LICENSE

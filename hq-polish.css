@@ -1,36 +1,124 @@
-/* Shared rhythm and reflow for the installed HQ UI. */
-main .panel { min-inline-size: 0; overflow-wrap: anywhere; }
-main .panel > :last-child { margin-block-end: 0; }
-main :is(.row, .links) { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; }
+html {
+  scroll-padding-top: 120px;
+}
+
+main .panel {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+main .panel > :last-child {
+  margin-block-end: 0;
+}
+
+main :is(.row, .links) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+}
+
 main :is(.row, .links, .au-row, .vault-upgrade__actions) > button {
   flex: 0 0 auto;
   max-inline-size: 100%;
   white-space: normal;
   overflow-wrap: anywhere;
 }
-main .row > :is(input, select, textarea) { min-inline-size: 0; }
-main .row > :is(button, a) { overflow-wrap: anywhere; }
-main .sectiontitle { gap: 8px 12px; flex-wrap: wrap; }
-main .task > div { min-inline-size: 0; overflow-wrap: anywhere; }
-main .task input { flex-shrink: 0; }
-main .visionline input { flex: none; }
-main .areaTiles button { min-inline-size: 0; }
-#nav select[data-current] { border-color: #71e7b2; }
-#clock { margin: 12px 0 2px; font-variant-numeric: tabular-nums; }
-#focus-status { margin-bottom: 12px; }
-#jarvis-question { margin-block: 10px; }
-label[for="jarvis-question"] { display: block; margin-bottom: 8px; }
-#jarvis-status:empty { margin: 0; }
-.mast.limitless-mast { min-height: 224px; margin-bottom: 18px; }
-.mast.limitless-mast > div { padding-block: 20px; }
-.mast.limitless-mast h1 { font-size: clamp(2rem, 4vw, 3.5rem); margin-block: 4px 8px; }
-.limitless-mast .play-cta { margin-top: 12px; min-height: 48px; }
+
+main .row > :is(input, select, textarea) {
+  min-inline-size: 0;
+}
+
+main .sectiontitle {
+  flex-wrap: wrap;
+  gap: 8px 12px;
+}
+
+main .task > div {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+main .task input,
+main .visionline input {
+  flex: none;
+}
+
+#clock {
+  margin: 12px 0 2px;
+  font-variant-numeric: tabular-nums;
+}
+
+#focus-status {
+  margin-block-end: 12px;
+}
+
+#jarvis-question {
+  margin-block: 10px;
+}
+
+label[for="jarvis-question"] {
+  display: block;
+  margin-block-end: 8px;
+}
+
+#jarvis-status:empty {
+  margin: 0;
+}
+
+.mast.limitless-mast {
+  min-height: 224px;
+  margin-block-end: 18px;
+}
+
+.mast.limitless-mast > div {
+  padding-block: 20px;
+}
+
+.mast.limitless-mast h1 {
+  margin-block: 4px 8px;
+  font-size: clamp(2rem, 4vw, 3.5rem);
+}
+
+.limitless-mast .play-cta {
+  min-height: 48px;
+  margin-top: 12px;
+}
+
+.play-brief,
+#galaxy,
+#development-map {
+  scroll-margin-top: 120px;
+}
+
 @media (max-width: 760px) {
-  .mast.limitless-mast { min-height: 195px; }
-  .mast.limitless-mast > div { padding-block: 15px; }
-  .mast.limitless-mast img { width: 50%; mask-image: linear-gradient(to right, transparent, #000 90%); }
-  main .panel { padding: 15px; }
-  main .row > :is(button, select, input:not([type=checkbox]), input:not([type=radio])) { min-block-size: 44px; }
-  main .row > label > :is(select, input:not([type=checkbox]):not([type=radio])) { min-block-size: 44px; }
-  main .grid, main .hqcols { row-gap: 12px; }
+  .mast.limitless-mast {
+    min-height: 195px;
+  }
+
+  .mast.limitless-mast > div {
+    padding-block: 15px;
+  }
+
+  .mast.limitless-mast img {
+    width: 50%;
+    mask-image: linear-gradient(to right, transparent, #000 90%);
+  }
+
+  main .panel {
+    padding: 15px;
+  }
+
+  main .row > :is(button, select, input:not([type="checkbox"]):not([type="radio"])) {
+    min-block-size: 44px;
+  }
+
+  main .row > label > :is(select, input:not([type="checkbox"]):not([type="radio"])) {
+    min-block-size: 44px;
+  }
+
+  main .grid,
+  main .hqcols {
+    row-gap: 12px;
+  }
 }
