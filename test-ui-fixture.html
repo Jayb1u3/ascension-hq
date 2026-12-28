@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ascension HQ module test</title>
+  <link rel="stylesheet" href="/hq.css">
+  <link rel="stylesheet" href="/hq-polish.css">
+  <link rel="stylesheet" href="/limitless.css">
+  <link rel="stylesheet" href="/development-engine.css">
+</head>
+<body>
+  <header><h2>Ascension HQ</h2><span>Ready</span></header>
+  <nav aria-label="Main navigation"></nav>
+  <main id="main"></main>
+  <script>
+    window.s = {
+      tasks: [{id: 1, name: 'Write the outline', step: 'Draft three bullets', area: 'Academy', xp: 40, pin: true, done: false}],
+      stats: {}, notes: {}, wardrobe: [], reward: 'A book', target: 100, photoHidden: true
+    };
+    window.tab = 'HQ';
+    let revision = 1;
+    window.$ = id => document.getElementById(id);
+    window.esc = value => String(value).replace(/[&<>"']/g, char => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    })[char]);
+    window.dayKey = () => {
+      const date = new Date();
+      return [date.getFullYear(), String(date.getMonth() + 1).padStart(2, '0'), String(date.getDate()).padStart(2, '0')].join('-');
+    };
+    window.daily = () => (s.days ??= {})[dayKey()] ??= {plan: {}, note: ''};
+    window.xp = () => s.tasks.filter(task => task.done).reduce((total, task) => total + task.xp, 0);
+    window.areaXP = area => s.tasks.filter(task => task.done && task.area === area).reduce((total, task) => total + task.xp, 0);
+    window.statLevel = value => Math.floor(value / 100);
+    window.tally = () => {
+      const plans = Object.entries(s.days ?? {}).flatMap(([date, day]) => Object.values(day.plan).map(plan => ({...plan, date})));
+      return [plans.filter(plan => plan.status === 'done').length,
+        plans.filter(plan => plan.status === 'missed' || (plan.date < dayKey() && plan.status === 'planned')).length];
+    };
+    window.save = () => fetch('/api/state', {
+      method: 'POST', headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({state: s, rev: revision})
+    }).then(response => response.json()).then(result => { revision = result.rev; });
+    window.logEvent = () => {};
+    window.render = () => {
+      $('main').innerHTML = tab === 'Stats'
+        ? '<section class="panel"><h1>Stats</h1></section>'
+        : '<section class="mast"><div><h1>Ascension HQ</h1></div></section><div class="hqcols"><section class="panel"><h2>Today</h2></section></div>';
+    };
+    window.update = () => { save(); render(); };
+    window.commit = id => {
+      const task = s.tasks.find(item => item.id === id);
+      if (!task || task.done || daily().plan[id]) return;
+      daily().plan[id] = {name: task.name, area: task.area, status: 'planned'};
+      update();
+    };
+    window.toggle = id => {
+      const task = s.tasks.find(item => item.id === id);
+      if (!task) return;
+      task.done = !task.done;
+      const plan = daily().plan[id];
+      if (plan) plan.status = task.done ? 'done' : 'planned';
+      update();
+    };
+    window.go = destination => { tab = destination; render(); };
+  </script>
+  <script src="/limitless-engine.js"></script>
+  <script src="/limitless-ui.js"></script>
+  <script src="/development-engine.js"></script>
+  <script>render();</script>
+</body>
+</html>
